@@ -1,0 +1,5 @@
+- [Sessions role string format](sessions-role-format.md) — DB/JWT role is "Super Admin" (title case, space), not "super_admin" (snake_case).
+- [Sessions ltrim JWT bug](sessions-ltrim-bug.md) — never use ltrim to strip "Bearer " prefix; use str_starts_with + substr instead.
+- [Migration version tracking](migration-version-tracking.md) — each SQL migration must end with INSERT INTO schema_migrations; missing it causes re-runs on every restart.
+- [Sessions tracked-ref pattern](sessions-tracked-ref.md) — use a ref alongside tracked state to avoid loadSessions depending on tracked (prevents interval restart every 15s on loadTracked).
+- [API response shapes](api-response-shapes.md) — key response shapes for KYC, deposits, withdrawals, balances, and /client/me.
